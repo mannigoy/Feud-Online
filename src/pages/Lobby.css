@@ -1,0 +1,71 @@
+.lobby {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  font-family: system-ui, sans-serif;
+  color: #1b1b3a;
+}
+
+.lobby-title {
+  margin: 0 0 20px;
+  font-size: 36px;
+  color: #2340a8;
+}
+
+.lobby-field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.lobby input {
+  min-width: 0;
+  padding: 12px;
+  border: 2px solid #c9cbe8;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.lobby-card {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #eef0fb;
+}
+
+.lobby-card h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.lobby-card button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  background: #2340a8;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lobby-card button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lobby-code {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.lobby-error {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fdecea;
+  color: #8a1c1c;
+  font-weight: 600;
+}
