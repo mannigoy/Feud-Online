@@ -44,6 +44,9 @@ export async function getRound(questionId) {
   if (answers.error) throw answers.error;
   return { questionId, question: question.data, answers: answers.data };
 }
+
+// Saves changes only if nobody changed the game since this screen read it.
+// Returns the saved row, or null when another write got there first.
 export async function updateGame(game, changes) {
   const { data, error } = await supabase
     .from("game_state")
@@ -54,4 +57,29 @@ export async function updateGame(game, changes) {
     .maybeSingle();
   if (error) throw error;
   return data;
+}
+
+// A random question this room has not played yet.
+export async function pickQuestion(usedIds) {
+  const { data, error } = await supabase.from("questions").select("id");
+  if (error) throw error;
+  const fresh = data.filter((q) => !usedIds.includes(q.id));
+  const pool = fresh.length > 0 ? fresh : data;
+  if (pool.length === 0) throw new Error("There are no questions yet.");
+  return pool[Math.floor(Math.random() * pool.length)].id;
+}
+
+// Ends the game. Both screens then go to Results, where each player
+// saves their own score and the room is closed (Gave's tasks).
+export async function finishGame(game) {
+  return updateGame(game, { phase: "finished" });
+}
+
+// Closes a room when a player has left for good.
+export async function endRoom(roomId) {
+  const { error } = await supabase
+    .from("rooms")
+    .update({ status: "finished" })
+    .eq("id", roomId);
+  if (error) throw error;
 }
