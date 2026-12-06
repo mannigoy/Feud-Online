@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import ProfileForm from "../components/ProfileForm.jsx";
 import Button from "../components/ui/Button.jsx";
 import Card from "../components/ui/Card.jsx";
-import { defaultColor, loadGames, loadOpponents, loadProfile } from "../lib/profile.js";
+import { loadGames, loadOpponents, loadProfile, safeColor } from "../lib/profile.js";
 import "./Profile.css";
 
 const RECENT = 5;
@@ -72,7 +72,7 @@ function Profile() {
   const { games: rows, opponents } = data;
   const profile = loadProfile();
   const isMe = profile?.name === name;
-  const color = (isMe && profile.color) || rows[0]?.avatar_color || defaultColor(name);
+  const color = safeColor((isMe && profile.color) || rows[0]?.avatar_color, name);
   const games = rows.length;
   const wins = rows.filter((r) => r.won).length;
   const winRate = games > 0 ? Math.round((wins / games) * 100) : 0;
@@ -105,7 +105,7 @@ function Profile() {
           {isMe && editing && (
             <ProfileForm
               key={name}
-              profile={{ name: profile.name, color: profile.color ?? color }}
+              profile={{ name: profile.name, color }}
               onSaved={handleSaved}
               onCancel={() => setEditing(false)}
             />

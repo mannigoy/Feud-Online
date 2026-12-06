@@ -20,6 +20,11 @@ alter table feud.scores
   add column if not exists won boolean not null default false,
   add column if not exists avatar_color text not null default '#2340a8';
 
+-- The avatar colour is drawn as a background, so only a plain #rrggbb colour is allowed.
+alter table feud.scores drop constraint if exists scores_avatar_color_hex;
+alter table feud.scores add constraint scores_avatar_color_hex
+  check (avatar_color ~ '^#[0-9a-fA-F]{6}$');
+
 -- One saved score per player per game.
 create unique index if not exists scores_one_per_player
   on feud.scores (room_id, role);

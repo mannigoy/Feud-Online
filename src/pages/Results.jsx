@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import SaveScoreForm from "../components/SaveScoreForm.jsx";
 import Button from "../components/ui/Button.jsx";
 import { usePlayer } from "../context/usePlayer.js";
-import { defaultColor } from "../lib/profile.js";
+import { safeColor } from "../lib/profile.js";
 import { loadResults, winnerOf } from "../lib/results.js";
 import "./Results.css";
 
@@ -98,7 +98,7 @@ function Results() {
             <div className={role === winner ? "results-score results-winner" : "results-score"}>
               <span
                 className="avatar"
-                style={{ background: savedColors[role] ?? defaultColor(nameOf(role)) }}
+                style={{ background: safeColor(savedColors[role], nameOf(role)) }}
                 aria-hidden="true"
               >
                 {nameOf(role).slice(0, 1).toUpperCase()}

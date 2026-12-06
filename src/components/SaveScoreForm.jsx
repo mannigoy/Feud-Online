@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Button from "./ui/Button.jsx";
 import Card from "./ui/Card.jsx";
-import { defaultColor, loadProfile, saveProfile } from "../lib/profile.js";
+import { loadProfile, safeColor, saveProfile } from "../lib/profile.js";
 import { saveScore } from "../lib/results.js";
 
 // Lets the player check the name the Leaderboard will show, then saves.
@@ -21,7 +21,7 @@ function SaveScoreForm({ game, role, defaultName, onSaved }) {
     setError("");
     try {
       const profile = loadProfile();
-      const color = profile?.color ?? defaultColor(clean);
+      const color = safeColor(profile?.color, clean);
       await saveScore({ game, role, name: clean, color });
       saveProfile({ name: clean, color });
       onSaved(clean, color);

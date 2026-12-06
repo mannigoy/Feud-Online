@@ -58,6 +58,12 @@ export async function loadOpponents(games) {
   return opponents;
 }
 
+// A colour from storage or the database is drawn as a background, so only a
+// plain #rrggbb colour is used; anything else falls back to the name's colour.
+export function safeColor(color, name) {
+  return /^#[0-9a-f]{6}$/i.test(color ?? "") ? color : defaultColor(name);
+}
+
 // The same name always starts with the same colour.
 export function defaultColor(name) {
   let sum = 0;
