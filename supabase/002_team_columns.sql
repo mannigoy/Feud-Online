@@ -24,13 +24,25 @@ alter table feud.scores
 create unique index if not exists scores_one_per_player
   on feud.scores (room_id, role);
 
--- A score can only be saved for a game that has finished.
+-- A score can only be saved for a game that has finished, and only as
+-- that game's real result: the points and won must match game_state, and
+-- the role must be one of the room's players. (Anyone can still save a
+-- player's score under any name: there is no sign-in.)
 drop policy if exists "add scores" on feud.scores;
 create policy "add scores" on feud.scores for insert to anon
   with check (
-    points between 0 and 1000
-    and exists (
+    exists (
       select 1 from feud.game_state g
-      where g.room_id = scores.room_id and g.phase = 'finished'
+      where g.room_id = scores.room_id
+        and g.phase = 'finished'
+        and scores.points = case scores.role
+          when 'host' then g.host_score else g.guest_score end
+        and scores.won = case scores.role
+          when 'host' then g.host_score > g.guest_score
+          else g.guest_score > g.host_score end
+    )
+    and exists (
+      select 1 from feud.players p
+      where p.room_id = scores.room_id and p.role = scores.role
     )
   );
