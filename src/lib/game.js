@@ -71,8 +71,15 @@ export async function pickQuestion(usedIds) {
 
 // Ends the game. Both screens then go to Results, where each player
 // saves their own score and the room is closed (Gave's tasks).
+// The server function checks that the last round is over (003_finish_game.sql).
+// Returns the saved row, or null when another write got there first.
 export async function finishGame(game) {
-  return updateGame(game, { phase: "finished" });
+  const { data, error } = await supabase.rpc("finish_game", {
+    p_room_id: game.room_id,
+    p_version: game.version,
+  });
+  if (error) throw error;
+  return data?.[0] ?? null;
 }
 
 // Closes a room when a player has left for good.

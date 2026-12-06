@@ -123,10 +123,11 @@ function GameBoard() {
   async function handleLeave() {
     try {
       await endRoom(room.id);
-    } finally {
-      setPlayer(null);
-      navigate("/");
+    } catch {
+      // Leave anyway: the room is closed by the other player or by Results.
     }
+    setPlayer(null);
+    navigate("/");
   }
 
   return (
@@ -175,6 +176,18 @@ function GameBoard() {
         <p className="board-message" aria-live="polite">
           {message}
         </p>
+      )}
+
+      {!opponentLeft && (
+        <button
+          type="button"
+          className="board-leave"
+          onClick={() => {
+            if (window.confirm("Leave the game? It ends for both players.")) handleLeave();
+          }}
+        >
+          Leave game
+        </button>
       )}
 
       {opponentLeft && (
