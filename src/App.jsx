@@ -6,6 +6,7 @@ import WaitingRoom from "./pages/WaitingRoom";
 import GameBoard from "./pages/GameBoard";
 import Results from "./pages/Results";
 import Leaderboard from "./pages/Leaderboard";
+import Profile from "./pages/Profile.jsx";
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
             <Route path="/game/:code" element={<GameBoard />} />
             <Route path="/results/:code" element={<Results />} />
             <Route path="/leaderboard" element={<Leaderboard />} />
+            <Route path="/profile/:name" element={<Profile />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </div>
