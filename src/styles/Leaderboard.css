@@ -5,7 +5,7 @@
   gap: 24px 16px;
   max-width: 1088px;
   margin: 0 auto;
-  padding: 32px 24px 48px;
+  padding: 8px 24px 48px;
   font-family: var(--ff-body);
   color: var(--ff-text);
 }
@@ -55,29 +55,73 @@
 }
 
 /* Table */
-.leaders-list {
+.leaders-table {
   display: grid;
   gap: 6px;
-  margin: 0;
   padding: 20px;
   border-radius: 20px;
   background: var(--ff-card);
-  list-style: none;
 }
 
-.leaders-list li {
+.leaders-row {
   display: grid;
-  grid-template-columns: 90px minmax(0, 1fr) auto;
+  grid-template-columns: 90px minmax(0, 1fr) 110px 110px 110px 110px;
   align-items: center;
   min-height: 60px;
   padding: 10px 20px;
+  border: 2px solid transparent;
   border-radius: 12px;
 }
 
-.leaders-list li:nth-child(even) {
+.leaders-recent {
+  grid-template-columns: 90px minmax(0, 1fr) 110px 180px;
+}
+
+.leaders-row:nth-child(odd):not(.leaders-head) {
   background: rgba(31, 46, 102, 0.6);
 }
 
+.leaders-head {
+  min-height: 0;
+  padding-block: 8px;
+  color: var(--ff-muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.leaders-me {
+  border-color: var(--ff-blue);
+  background: rgba(30, 79, 216, 0.25);
+}
+
+.leaders-me:nth-child(odd) {
+  background: rgba(30, 79, 216, 0.25);
+}
+
+.leaders-row .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.leaders-row:not(.leaders-head) .num {
+  color: var(--ff-muted);
+  font-size: 17px;
+}
+
+.leaders-row .leaders-wins {
+  color: var(--ff-gold);
+  font-family: var(--ff-display);
+  font-size: 20px;
+}
+
+.leaders-row .leaders-rate {
+  color: var(--ff-text);
+  font-weight: 600;
+}
+
+/* Rank: gold, silver and bronze medals for the top three */
 .leaders-rank {
   display: grid;
   place-items: center;
@@ -89,24 +133,58 @@
   font-size: 16px;
 }
 
-.leaders-list li:nth-child(-n + 3) .leaders-rank {
+.leaders-row:nth-child(2) .leaders-rank,
+.leaders-row:nth-child(3) .leaders-rank,
+.leaders-row:nth-child(4) .leaders-rank {
   color: var(--ff-bg);
 }
 
-.leaders-list li:nth-child(1) .leaders-rank {
+.leaders-row:nth-child(2) .leaders-rank {
   background: var(--ff-gold);
 }
 
-.leaders-list li:nth-child(2) .leaders-rank {
+.leaders-row:nth-child(3) .leaders-rank {
   background: #c9d3e8;
 }
 
-.leaders-list li:nth-child(3) .leaders-rank {
+.leaders-row:nth-child(4) .leaders-rank {
   background: #e08a4b;
 }
 
+/* Recent games: won or lost */
+.leaders-result {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(229, 56, 59, 0.18);
+  color: #ff7a7c;
+  font-family: var(--ff-display);
+  font-size: 16px;
+}
+
+.leaders-won {
+  background: rgba(43, 214, 123, 0.18);
+  color: var(--ff-green);
+}
+
+/* Player */
+.leaders-player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.leaders-avatar {
+  width: 36px;
+  height: 36px;
+  font-size: 15px;
+}
+
 .leaders-name {
-  justify-self: start;
+  min-width: 0;
   color: var(--ff-text);
   font-size: 18px;
   font-weight: 600;
@@ -120,29 +198,10 @@
   text-underline-offset: 4px;
 }
 
-/* Phones: a narrower rank column. */
-@media (max-width: 480px) {
-  .leaders {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 16px 12px 40px;
-  }
-
-  .leaders-list {
-    padding: 10px;
-  }
-
-  .leaders-list li {
-    grid-template-columns: 48px minmax(0, 1fr) auto;
-    padding: 8px 12px;
-  }
-}
-
-.leaders-points {
-  color: var(--ff-gold);
-  font-family: var(--ff-display);
-  font-size: 20px;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
+.leaders-you {
+  color: var(--ff-muted);
+  font-size: 15px;
+  white-space: nowrap;
 }
 
 .leaders-empty {
@@ -168,4 +227,54 @@
 
 .leaders > a:hover {
   border-color: var(--ff-gold);
+}
+
+/* Tablets: fewer columns. */
+@media (max-width: 760px) {
+  .leaders-row {
+    grid-template-columns: 52px minmax(0, 1fr) 64px 72px;
+    padding: 8px 12px;
+  }
+
+  .leaders-recent {
+    grid-template-columns: 52px minmax(0, 1fr) 72px;
+  }
+
+  .leaders-row .col-games,
+  .leaders-row .col-rate {
+    display: none;
+  }
+
+  .leaders-table {
+    padding: 10px;
+  }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+  .leaders {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px 12px 40px;
+  }
+
+  .leaders-row {
+    grid-template-columns: 44px minmax(0, 1fr) 48px 56px;
+    gap: 6px;
+  }
+
+  .leaders-recent {
+    grid-template-columns: 44px minmax(0, 1fr) 56px;
+  }
+
+  .leaders-row:not(.leaders-head) .num {
+    font-size: 15px;
+  }
+
+  .leaders-name {
+    font-size: 16px;
+  }
+
+  .leaders-you {
+    display: none;
+  }
 }
