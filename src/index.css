@@ -1,1 +1,47 @@
+@import url("https://fonts.googleapis.com/css2?family=Bungee&family=Poppins:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
+
+/* Design tokens from the Figma file "Family Feud Online – UI". */
+:root {
+  --ff-bg: #0b1437;
+  --ff-card: #16224f;
+  --ff-field: #1f2e66;
+  --ff-line: #2e3d7a;
+  --ff-board: #0e2a7a;
+  --ff-blue: #1e4fd8;
+  --ff-gold: #ffc83d;
+  --ff-red: #e5383b;
+  --ff-red-soft: #ff8a8c;
+  --ff-green: #2bd67b;
+  --ff-text: #ffffff;
+  --ff-muted: #a9b4d8;
+  --ff-placeholder: #6b78a8;
+  --ff-tile: #f4f6ff;
+  --ff-display: "Bungee", system-ui, sans-serif;
+  --ff-body: "Poppins", system-ui, sans-serif;
+}
+
+html,
+body {
+  background: var(--ff-bg);
+}
+
+/* App.jsx wraps every page in a light Tailwind shell; this turns it dark.
+   Unlayered rules win over Tailwind's utility layer. */
+#root > div {
+  background: var(--ff-bg);
+  color: var(--ff-text);
+  font-family: var(--ff-body);
+  font-weight: 400;
+}
+
+@layer base {
+  a {
+    color: var(--ff-gold);
+  }
+
+  ::placeholder {
+    color: var(--ff-placeholder);
+    opacity: 1;
+  }
+}
