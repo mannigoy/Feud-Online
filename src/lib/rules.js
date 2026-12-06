@@ -1,4 +1,4 @@
-import { findMatch } from "./match.js";
+import { findMatch, normalize } from "./match.js";
  
 export const MAX_STRIKES = 3;
 export const TOTAL_ROUNDS = 3;
@@ -25,11 +25,24 @@ export function canGuess(game, role) {
 
 
 export function applyGuess(game, answers, role, rawGuess) {
+    const guess = normalize(rawGuess);
+  if (!guess) return { outcome: "empty" };
   if (!canGuess(game, role)) return { outcome: "not-your-turn" };
+// Already guessed, or a near match of an answer already on the board.
+  const shown = answers.filter((answer) => game.revealed.includes(answer.id));
+  if (game.guesses.includes(guess) || findMatch(guess, shown)) {
+    return { outcome: "duplicate" };
+  }
+
   const hidden = answers.filter((answer) => !game.revealed.includes(answer.id));
-  const match = findMatch(rawGuess, hidden);
-   if (game.phase === "steal") return steal(game, role, match);
-   return match ? hit(game, answers, role, match) : miss(game, role);
+const match = findMatch(guess, hidden);
+  let result;
+  if (game.phase === "steal") result = steal(game, role, match);
+  else if (match) result = hit(game, answers, role, match);
+  else result = miss(game, role);
+ 
+  result.changes.guesses = [...game.guesses, guess];
+  return result;
 }
 
 function hit(game, answers, role, match) {

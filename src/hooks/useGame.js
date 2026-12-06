@@ -1,12 +1,19 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { supabase } from "../lib/supabase.js";
 import { getGameState, getPlayers, getRoomByCode, getRound } from "../lib/game.js";
 
 export function useGame(code) {
   const [room, setRoom] = useState(null);
   const [players, setPlayers] = useState({});
-  const [game, setGame] = useState(null);
+ const [game, setGameRow] = useState(null);
   const [round, setRound] = useState(null);
   const [error, setError] = useState("");
+
+  
+  // Keep the newest game_state. An older row never replaces a newer one.
+  const setGame = useCallback((next) => {
+    setGameRow((prev) => (prev && prev.version > next.version ? prev : next));
+  }, []);
 
   // Load the room, its players and its game_state.
   useEffect(() => {
@@ -28,7 +35,29 @@ export function useGame(code) {
     return () => {
       ignore = true;
     };
-  }, [code]);
+}, [code, setGame]);
+ 
+  // Every change to this room's game_state arrives here, on both screens.
+  const roomId = room?.id;
+  useEffect(() => {
+    if (!roomId) return;
+    const channel = supabase
+      .channel(`game-${roomId}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "UPDATE",
+          schema: "feud",
+          table: "game_state",
+          filter: `room_id=eq.${roomId}`,
+        },
+        (payload) => setGame(payload.new),
+      )
+      .subscribe();
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [roomId, setGame]);
 
   // Load the question and answers whenever the round's question changes.
   const questionId = game?.question_id;

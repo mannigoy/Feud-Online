@@ -185,3 +185,25 @@
   border-color: #d62828;
   color: #d62828;
 }
+.answer-missed {
+  border-style: dashed;
+  opacity: 0.65;
+}
+ 
+.next {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  background: #2340a8;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+ 
+.board-note {
+  text-align: center;
+  color: #6b6b8a;
+}
