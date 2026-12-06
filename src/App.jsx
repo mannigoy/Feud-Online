@@ -10,14 +10,16 @@ export default function App() {
   return (
     <PlayerProvider>
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Lobby />} />
-          <Route path="/room/:code" element={<WaitingRoom />} />
-          <Route path="/game/:code" element={<GameBoard />} />
-          <Route path="/results/:code" element={<Results />} />
-          <Route path="/leaderboard" element={<Leaderboard />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <div className="min-h-screen bg-[#f5f5f5] font-light text-[#111]">
+          <Routes>
+            <Route path="/" element={<Lobby />} />
+            <Route path="/room/:code" element={<WaitingRoom />} />
+            <Route path="/game/:code" element={<GameBoard />} />
+            <Route path="/results/:code" element={<Results />} />
+            <Route path="/leaderboard" element={<Leaderboard />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </div>
       </BrowserRouter>
     </PlayerProvider>
   );

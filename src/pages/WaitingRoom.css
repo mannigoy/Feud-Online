@@ -1,0 +1,122 @@
+.room {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  font-family: system-ui, sans-serif;
+  color: #1b1b3a;
+}
+
+.room-label {
+  margin: 0;
+  font-size: 13px;
+  color: #6b6b8a;
+}
+
+.room-code-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.room-code {
+  margin: 4px 0;
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: #2340a8;
+}
+
+.room-copy {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid #2340a8;
+  border-radius: 8px;
+  background: #fff;
+  color: #2340a8;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.room-hint {
+  color: #6b6b8a;
+}
+
+.room-players {
+  display: grid;
+  gap: 8px;
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.room-players li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: #eef0fb;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.room-players .room-empty {
+  color: #6b6b8a;
+  font-weight: 400;
+}
+
+.room-role {
+  min-width: 52px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #6b6b8a;
+}
+
+.room-start {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  border-radius: 8px;
+  background: #f2b705;
+  color: #1b1b3a;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.room-start:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.room-error {
+  color: #8a1c1c;
+  font-weight: 600;
+}
+
+ 
+.room-settings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  border: 2px solid #eef0fb;
+  border-radius: 10px;
+  font-weight: 600;
+}
+ 
+.room-settings select {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 2px solid #c9cbe8;
+  border-radius: 8px;
+  font-size: 16px;
+}
+ 
+.room-settings output {
+  font-size: 20px;
+}
