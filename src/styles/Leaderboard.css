@@ -106,9 +106,35 @@
 }
 
 .leaders-name {
+  justify-self: start;
+  color: var(--ff-text);
   font-size: 18px;
   font-weight: 600;
   overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.leaders-name:hover {
+  color: var(--ff-gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Phones: a narrower rank column. */
+@media (max-width: 480px) {
+  .leaders {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px 12px 40px;
+  }
+
+  .leaders-list {
+    padding: 10px;
+  }
+
+  .leaders-list li {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    padding: 8px 12px;
+  }
 }
 
 .leaders-points {

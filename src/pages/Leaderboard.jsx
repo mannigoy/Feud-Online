@@ -58,7 +58,12 @@ function Leaderboard() {
           {rows.map((row, i) => (
             <li key={row.id}>
               <span className="leaders-rank">{i + 1}</span>
-              <span className="leaders-name">{row.player_name}</span>
+              <Link
+                className="leaders-name"
+                to={`/profile/${encodeURIComponent(row.player_name)}`}
+              >
+                {row.player_name}
+              </Link>
               <span className="leaders-points">{row.points}</span>
             </li>
           ))}

@@ -1,0 +1,300 @@
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 470px) minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+}
+
+.profile-side {
+  display: grid;
+  gap: 24px;
+}
+
+/* Profile card */
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.profile-avatar {
+  width: 112px;
+  height: 112px;
+  border: 4px solid var(--ff-gold);
+  font-size: 48px;
+}
+
+.profile-name h1 {
+  margin: 0;
+  font-family: var(--ff-display);
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 400;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.profile-name p {
+  margin: 4px 0 0;
+  color: var(--ff-muted);
+  font-size: 14px;
+}
+
+/* Stats */
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.profile-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--ff-field);
+}
+
+.profile-stats dt {
+  color: var(--ff-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.profile-stats dd {
+  margin: 0;
+  color: var(--ff-gold);
+  font-family: var(--ff-display);
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Recent games */
+.profile-history-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.profile-history-title h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.profile-history-title span,
+.profile-empty {
+  color: var(--ff-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.profile-empty {
+  margin: 0;
+  font-size: 16px;
+}
+
+.recent {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--ff-field);
+}
+
+.match-result {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(169, 180, 216, 0.18);
+  color: var(--ff-muted);
+  font-family: var(--ff-display);
+  font-size: 20px;
+}
+
+.match-won .match-result {
+  background: rgba(43, 214, 123, 0.18);
+  color: var(--ff-green);
+}
+
+.match-lost .match-result {
+  background: rgba(229, 56, 59, 0.18);
+  color: #ff7a7c;
+}
+
+.match-info {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.match-vs {
+  font-size: 17px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.match-date {
+  color: var(--ff-muted);
+  font-size: 13px;
+}
+
+.match-score {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  color: var(--ff-muted);
+  font-family: var(--ff-display);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.match-mine {
+  color: var(--ff-text);
+}
+
+.match-won .match-mine {
+  color: var(--ff-gold);
+}
+
+.match-dash {
+  font-family: var(--ff-body);
+  font-size: 18px;
+}
+
+/* Edit profile */
+.profile-form {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+}
+
+.profile-form > label {
+  color: var(--ff-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.profile-form > input {
+  min-width: 0;
+  padding: 14px 20px;
+  border: 2px solid var(--ff-line);
+  border-radius: 12px;
+  background: var(--ff-field);
+  color: var(--ff-text);
+  font-size: 18px;
+}
+
+.profile-form > input:focus {
+  border-color: var(--ff-gold);
+  outline: none;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 6px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.swatches legend {
+  margin-bottom: 10px;
+  color: var(--ff-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.swatch {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.swatch input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.swatch:has(input:checked) {
+  outline: 3px solid var(--ff-text);
+  outline-offset: 3px;
+}
+
+.swatch:has(input:focus-visible) {
+  outline: 3px solid var(--ff-gold);
+  outline-offset: 3px;
+}
+
+.profile-form-note {
+  margin: 0;
+  color: var(--ff-muted);
+  font-size: 13px;
+}
+
+.profile-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.profile-form-actions .btn {
+  flex: 1 1 auto;
+}
+
+/* Tablets and phones: one column. */
+@media (max-width: 900px) {
+  .profile {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 600px;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 400px) {
+  .profile-avatar {
+    width: 88px;
+    height: 88px;
+    font-size: 38px;
+  }
+
+  .profile-stats dd {
+    font-size: 22px;
+  }
+
+  .recent li {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .match-score {
+    font-size: 16px;
+  }
+}

@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { usePlayer } from "../context/usePlayer.js";
 import { createRoom, joinRoom } from "../lib/rooms.js";
-import LobbyHeader from "./LobbyHeader.jsx";
 import "./Lobby.css";
  
 const RULES = [
@@ -60,7 +59,6 @@ function Lobby() {
 
   return (
     <main className="lobby">
-      <LobbyHeader />
       <h1 className="lobby-title">Feud Online</h1>
 
       <label className="lobby-field">
