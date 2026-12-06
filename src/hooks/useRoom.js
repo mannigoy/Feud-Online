@@ -5,6 +5,7 @@ export function useRoom(code) {
   const [room, setRoom] = useState(null);
   const [players, setPlayers] = useState([]);
   const [error, setError] = useState("");
+  const [reload, setReload] = useState(0);
 
   // Load the room and the players in it.
   useEffect(() => {
@@ -35,7 +36,41 @@ export function useRoom(code) {
     return () => {
       ignore = true;
     };
-  }, [code]);
+  }, [code, reload]);
+ 
+  const roomId = room?.id;
+  useEffect(() => {
+    if (!roomId) return;
+    const channel = supabase
+      .channel(`room-${roomId}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "INSERT",
+          schema: "feud",
+          table: "players",
+          filter: `room_id=eq.${roomId}`,
+        },
+        () => setReload((n) => n + 1),
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "UPDATE",
+          schema: "feud",
+          table: "rooms",
+          filter: `id=eq.${roomId}`,
+        },
+        (payload) => setRoom(payload.new),
+      )
+      .subscribe((status) => {
+        // Joined, or joined again after a drop: catch up on what was missed.
+        if (status === "SUBSCRIBED") setReload((n) => n + 1);
+      });
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [roomId]);
 
   return { room, setRoom, players, error };
 }
