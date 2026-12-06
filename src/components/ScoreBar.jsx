@@ -1,8 +1,15 @@
+import { useCountUp } from "../hooks/useCountUp.js";
+
+function Points({ value }) {
+  const shown = useCountUp(value);
+  return <strong className="score-points">{shown}</strong>;
+}
+
 function Score({ name, points, active }) {
   return (
     <div className={active ? "score score-active" : "score"}>
       <span className="score-name">{name}</span>
-      <strong className="score-points">{points}</strong>
+      <Points value={points} />
     </div>
   );
 }
@@ -17,7 +24,7 @@ function ScoreBar({ players, game }) {
       />
       <div className="bank">
         <span className="score-name">Bank</span>
-        <strong className="score-points">{game.bank}</strong>
+        <Points value={game.bank} />
       </div>
       <Score
         name={players.guest}

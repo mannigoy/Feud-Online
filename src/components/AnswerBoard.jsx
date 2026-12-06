@@ -1,10 +1,14 @@
-function AnswerBoard({ answers, revealed }) {
+function AnswerBoard({ answers, revealed, showAll }) {
   return (
     <ol className="answers">
       {answers.map((answer) => {
-        const isShown = revealed.includes(answer.id);
+        const isRevealed = revealed.includes(answer.id);
+        const isShown = isRevealed || showAll;
+        let className = "answer";
+        if (isShown) className += " answer-shown";
+        if (isShown && !isRevealed) className += " answer-missed";
         return (
-          <li key={answer.id} className={isShown ? "answer answer-shown" : "answer"}>
+          <li key={answer.id} className={className}>
             {isShown ? (
               <>
                 <span className="answer-text">{answer.text}</span>

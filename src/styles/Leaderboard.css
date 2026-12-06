@@ -1,0 +1,63 @@
+.leaders {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  font-family: system-ui, sans-serif;
+  color: #1b1b3a;
+}
+
+.leaders-filter {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.leaders-filter button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid #2340a8;
+  border-radius: 999px;
+  background: #fff;
+  color: #2340a8;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.leaders-filter button[aria-pressed="true"] {
+  background: #2340a8;
+  color: #fff;
+}
+
+.leaders-list {
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.leaders-list li {
+  display: grid;
+  grid-template-columns: 2em minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 4px;
+  border-bottom: 1px solid #e3e4f2;
+}
+
+.leaders-rank {
+  color: #6b6b8a;
+  font-variant-numeric: tabular-nums;
+}
+
+.leaders-name {
+  overflow-wrap: anywhere;
+}
+
+.leaders-points {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.leaders-empty {
+  color: #6b6b8a;
+}
