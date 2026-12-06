@@ -13,7 +13,7 @@ export function useRoom(code) {
     async function load() {
       const { data: nextRoom, error: roomError } = await supabase
         .from("rooms")
-        .select("id, code, status")
+        .select("id, code, status, rounds")
         .eq("code", code)
         .maybeSingle();
       if (roomError) throw roomError;

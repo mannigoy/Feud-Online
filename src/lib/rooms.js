@@ -77,3 +77,14 @@ export async function joinRoom(rawCode, name) {
   if (joinError) throw joinError;
   return room;
 }
+
+export async function setRounds(roomId, rounds) {
+  const { data, error } = await supabase
+    .from("rooms")
+    .update({ rounds })
+    .eq("id", roomId)
+    .select("id, code, status, rounds")
+    .single();
+  if (error) throw error;
+  return data;
+}
