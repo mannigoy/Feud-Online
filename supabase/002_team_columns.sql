@@ -36,7 +36,8 @@ create unique index if not exists scores_one_per_player
 drop policy if exists "add scores" on feud.scores;
 create policy "add scores" on feud.scores for insert to anon
   with check (
-    exists (
+    points between 0 and 1000
+    and exists (
       select 1 from feud.game_state g
       where g.room_id = scores.room_id
         and g.phase = 'finished'
