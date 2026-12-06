@@ -93,7 +93,9 @@ function Lobby() {
           autoCapitalize="characters"
           autoComplete="off"
         />
-        <button type="submit">Join</button>
+        <button type="submit" disabled={busy}>
+          Join
+        </button>
       </form>
 
       {error && (
