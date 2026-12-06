@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Navbar from "./components/ui/Navbar.jsx";
 import PlayerProvider from "./context/PlayerProvider.jsx";
 import Lobby from "./pages/Lobby";
 import WaitingRoom from "./pages/WaitingRoom";
@@ -11,6 +12,7 @@ export default function App() {
     <PlayerProvider>
       <BrowserRouter>
         <div className="min-h-screen bg-[#f5f5f5] font-light text-[#111]">
+          <Navbar />
           <Routes>
             <Route path="/" element={<Lobby />} />
             <Route path="/room/:code" element={<WaitingRoom />} />

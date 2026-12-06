@@ -44,4 +44,198 @@ body {
     color: var(--ff-placeholder);
     opacity: 1;
   }
+
+  /* 16px or more stops iPhones zooming in when a field is tapped. */
+  input,
+  select {
+    font-size: max(16px, 1em);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ff-gold);
+    outline-offset: 2px;
+  }
+}
+
+/* Phones: keep content out from under notches and home bars. */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Shared pieces for the newer pages (Results, Profile). Plain CSS. */
+
+/* The page column. */
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 8px 24px 48px;
+  font-family: var(--ff-body);
+  color: var(--ff-text);
+}
+
+/* Button (components/ui/Button.jsx). Also works on a Link. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 14px 28px;
+  border: 2px solid var(--ff-line);
+  border-radius: 12px;
+  background: var(--ff-field);
+  color: var(--ff-text);
+  font-family: var(--ff-body);
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--ff-gold);
+}
+
+.btn-primary {
+  border-color: var(--ff-gold);
+  background: var(--ff-gold);
+  color: var(--ff-bg);
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Card (components/ui/Card.jsx) */
+.card {
+  margin: 0;
+  padding: 32px;
+  border: 1px solid var(--ff-line);
+  border-radius: 24px;
+  background: var(--ff-card);
+}
+
+.card-title {
+  margin: 0 0 16px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* Navbar (components/ui/Navbar.jsx) */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 24px 48px;
+  font-family: var(--ff-body);
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ff-gold);
+  font-family: var(--ff-display);
+  font-size: 26px;
+  text-decoration: none;
+}
+
+.nav-tag {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--ff-red);
+  color: var(--ff-text);
+  font-family: var(--ff-body);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 22px;
+  border: 2px solid var(--ff-line);
+  border-radius: 12px;
+  background: var(--ff-field);
+  color: var(--ff-text);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  border-color: var(--ff-gold);
+}
+
+/* Round avatar with an initial; the colour is set inline. */
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--ff-blue);
+  color: var(--ff-text);
+  font-family: var(--ff-display);
+  font-size: 24px;
+}
+
+.form-error {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--ff-red);
+  border-radius: 12px;
+  background: rgba(229, 56, 59, 0.15);
+  color: var(--ff-red-soft);
+  font-weight: 600;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .nav {
+    padding: 16px;
+  }
+
+  .nav-brand {
+    font-size: 20px;
+  }
+
+  .nav-links a {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  .page {
+    padding: 8px 12px 40px;
+  }
+
+  .card {
+    padding: 20px 16px;
+  }
 }
