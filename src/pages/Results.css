@@ -1,0 +1,307 @@
+.results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.results > * {
+  width: 100%;
+  max-width: 900px;
+}
+
+/* Winner */
+.results-hero {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.results-trophy {
+  font-size: 56px;
+  line-height: 1;
+}
+
+.results-title {
+  margin: 0;
+  color: var(--ff-gold);
+  font-family: var(--ff-display);
+  font-size: clamp(40px, 7vw, 72px);
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.results-room {
+  margin: 0;
+  color: var(--ff-muted);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* Final score: two player cards with VS between them */
+.results-scores {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.results-pair {
+  display: contents;
+}
+
+.results-vs {
+  color: var(--ff-muted);
+  font-family: var(--ff-display);
+  font-size: 24px;
+}
+
+.results-score {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 18px 24px;
+  border: 1px solid var(--ff-line);
+  border-radius: 20px;
+  background: var(--ff-card);
+}
+
+.results-winner {
+  padding: 16px 22px;
+  border: 3px solid var(--ff-gold);
+}
+
+.results-name {
+  font-size: 22px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.results-points {
+  margin-left: 8px;
+  font-family: var(--ff-display);
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.results-winner .results-points {
+  color: var(--ff-gold);
+}
+
+/* Save your score */
+.save-form {
+  display: grid;
+  gap: 8px;
+}
+
+.save-form label {
+  color: var(--ff-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.save-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.save-row input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 14px 20px;
+  border: 2px solid var(--ff-line);
+  border-radius: 12px;
+  background: var(--ff-field);
+  color: var(--ff-text);
+  font-size: 18px;
+}
+
+.save-row input:focus {
+  border-color: var(--ff-gold);
+  outline: none;
+}
+
+.results-saved {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--ff-green);
+  border-radius: 12px;
+  background: rgba(43, 214, 123, 0.15);
+  color: var(--ff-green);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Round breakdown */
+.results-breakdown {
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--ff-card);
+}
+
+.results-rounds {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 6px;
+}
+
+.results-rounds th {
+  padding: 8px 20px;
+  color: var(--ff-muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.results-rounds td {
+  padding: 12px 20px;
+  font-size: 17px;
+}
+
+.results-rounds tbody tr:nth-child(odd) td {
+  background: rgba(31, 46, 102, 0.6);
+}
+
+.results-rounds tbody td:first-child {
+  border-radius: 12px 0 0 12px;
+}
+
+.results-rounds tbody td:last-child {
+  border-radius: 0 12px 12px 0;
+}
+
+.results-round {
+  width: 90px;
+  font-family: var(--ff-display);
+  font-size: 18px;
+}
+
+.results-rounds .num {
+  width: 120px;
+  color: var(--ff-muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.results-rounds th.num {
+  color: var(--ff-muted);
+}
+
+.results-rounds td.results-took {
+  color: var(--ff-gold);
+  font-weight: 700;
+}
+
+/* Actions */
+.results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Phones: stacked cards, and each round becomes a small block. */
+@media (max-width: 640px) {
+  .results {
+    gap: 20px;
+  }
+
+  .results-trophy {
+    font-size: 44px;
+  }
+
+  .results-scores {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .results-vs {
+    text-align: center;
+    font-size: 18px;
+  }
+
+  .results-score {
+    padding: 12px 16px;
+  }
+
+  .results-winner {
+    padding: 10px 14px;
+  }
+
+  .results-points {
+    margin-left: auto;
+    font-size: 34px;
+  }
+
+  .results-breakdown {
+    padding: 12px;
+  }
+
+  .results-rounds thead {
+    display: none;
+  }
+
+  .results-rounds,
+  .results-rounds tbody {
+    display: block;
+  }
+
+  .results-rounds tr {
+    display: grid;
+    grid-template-columns: 2.5em minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4px 8px;
+    margin-bottom: 6px;
+    padding: 10px 12px;
+    border-radius: 12px;
+  }
+
+  .results-rounds tbody tr:nth-child(odd) {
+    background: rgba(31, 46, 102, 0.6);
+  }
+
+  .results-rounds tbody tr:nth-child(n) td {
+    width: auto;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .results-question {
+    grid-column: 2 / 4;
+  }
+
+  .results-rounds td.num {
+    grid-column: span 1;
+    font-size: 15px;
+    text-align: left;
+  }
+
+  .results-rounds td.num:nth-of-type(3) {
+    grid-column: 2;
+  }
+
+  .results-rounds td.num::before {
+    content: attr(data-label) " ";
+    color: var(--ff-muted);
+    font-weight: 400;
+  }
+
+  .save-row .btn {
+    flex: 1 1 100%;
+  }
+
+  .results-actions {
+    flex-direction: column;
+  }
+}
