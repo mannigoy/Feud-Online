@@ -389,6 +389,26 @@
   margin: 0 auto;
 }
 
+/* Leave game: always there, so nobody is stuck. */
+.board-leave {
+  justify-self: center;
+  align-self: center;
+  margin: 8px auto 0;
+  padding: 10px 20px;
+  border: 2px solid var(--ff-line);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ff-muted);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.board-leave:hover {
+  border-color: var(--ff-red);
+  color: var(--ff-red-soft);
+}
+
 /* Opponent left */
 .left-banner {
   display: flex;
