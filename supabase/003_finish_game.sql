@@ -17,6 +17,13 @@ begin
       and version = p_version
       and phase = 'round_over'
       and round >= total_rounds
+      -- The round count must be the one the host picked for the room,
+      -- and that many rounds must have been played.
+      and total_rounds = (
+        select r.rounds from feud.rooms r
+        where r.id = p_room_id and r.status = 'playing'
+      )
+      and jsonb_array_length(history) >= total_rounds
     returning *;
 end;
 $$;
