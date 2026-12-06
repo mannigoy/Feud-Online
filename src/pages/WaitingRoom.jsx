@@ -1,19 +1,25 @@
-import { useState } from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { usePlayer } from "../context/usePlayer.js";
 import { useRoom } from "../hooks/useRoom.js";
-import { setRounds } from "../lib/rooms.js";
+import { setRounds, startGame } from "../lib/rooms.js";
 import "./WaitingRoom.css";
  
 const ROUND_CHOICES = [1, 2, 3, 4, 5];
 
 function WaitingRoom() {
   const { code } = useParams();
+  const navigate = useNavigate();
   const { player } = usePlayer();
   const { room, setRoom, players, error } = useRoom(code);
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+
+  const status = room?.status;
+  useEffect(() => {
+    if (status === "playing") navigate(`/game/${code}`);
+  }, [status, code, navigate]);
 
   // Only the two players of this room belong here.
   if (!player || player.code !== code) return <Navigate to="/" replace />;
@@ -58,7 +64,19 @@ function WaitingRoom() {
       setBusy(false);
     }
   }
- 
+
+  async function handleStart() {
+    setBusy(true);
+    setMessage("");
+    try {
+      await startGame(room);
+      navigate(`/game/${code}`);
+    } catch (err) {
+      setMessage(err.message);
+      setBusy(false);
+    }
+  }
+
 
   return (
     <main className="room">
@@ -98,7 +116,12 @@ function WaitingRoom() {
       </div>
 
       {isHost ? (
-        <button type="button" className="room-start" disabled={!guest}>
+        <button
+          type="button"
+          className="room-start"
+          onClick={handleStart}
+          disabled={!guest || busy}
+        >
           Start game
         </button>
       ) : (

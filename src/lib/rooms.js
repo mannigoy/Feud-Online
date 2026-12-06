@@ -88,3 +88,29 @@ export async function setRounds(roomId, rounds) {
   if (error) throw error;
   return data;
 }
+
+ 
+async function randomQuestionId() {
+  const { data, error } = await supabase.from("questions").select("id");
+  if (error) throw error;
+  if (data.length === 0) {
+    throw new Error("There are no questions yet. Gave's seed adds them.");
+  }
+  return data[Math.floor(Math.random() * data.length)].id;
+}
+export async function startGame(room) {
+  const questionId = await randomQuestionId();
+  const { error } = await supabase.from("game_state").insert({
+    room_id: room.id,
+    question_id: questionId,
+    used_question_ids: [questionId],
+    total_rounds: room.rounds,
+  });
+  if (error && error.code !== UNIQUE_VIOLATION) throw error;
+ 
+  const { error: roomError } = await supabase
+    .from("rooms")
+    .update({ status: "playing" })
+    .eq("id", room.id);
+  if (roomError) throw roomError;
+}
